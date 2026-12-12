@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "benefits_agent",
+      "front_man": "benefits_agent",
+      "aliases": [
+        "benefits_agent"
+      ],
+      "url": "benefits_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

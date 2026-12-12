@@ -1,0 +1,79 @@
+{
+  "brand": "Benefits Agent",
+  "networks": [
+    {
+      "name": "benefits_agent",
+      "front_man": "benefits_agent",
+      "hocon": "./benefits_agent.network.json",
+      "description": "Check five Korean benefit schemes against your household, and see what a change of salary would do to them.",
+      "tags": [
+        "agentified-website",
+        "deterministic-tools",
+        "peer-of-payslip-agent"
+      ],
+      "sample_queries": [
+        "I'm 26, single household, 48 million a year, rent 600,000 a month. Which benefits fit?",
+        "I'm 26 and on 48 million, with an offer of 55 million. Do any benefits change?",
+        "What does the rulebook say about the rent credit?",
+        "We have two children under 18 and earn 55 million a year — is there anything for us?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.payslip-agent.local/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network calls nothing outside its own origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "benefits_agent",
+    "front_man": "benefits_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c54"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "benefits_agent",
+        "front_man": "benefits_agent",
+        "aliases": [
+          "benefits_agent"
+        ],
+        "url": "benefits_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_benefit_state",
+      "get_benefit_rulebook",
+      "check_eligibility",
+      "compare_benefits_at_salaries"
+    ]
+  }
+}

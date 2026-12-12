@@ -1,0 +1,43 @@
+{
+  "statusLine": "Ready. The deterministic router answers below — no key, no cost.",
+  "badge": "DETERMINISTIC ROUTER — no key, no cost",
+  "calculator": {
+    "net": "₩3,203,810",
+    "annual": "₩38,445,720 a year · gross ₩3,750,000 a month",
+    "rate": "14.6%"
+  },
+  "payAnswer": "₩3,203,810 a month after tax and the four insurances, from ₩3,750,000 gross — ₩38,445,720 over twelve months.Each month:· Gross pay ₩3,750,000· National pension (4.75%) −₩168,620· Health insurance (3.595%) −₩127,620· Long-term care (13.14% of health) −₩16,760· Employment insurance (0.9%) −₩31,950· Income tax, estimated −₩182,950· Local income tax (10%) −₩18,290= Take-home ₩3,203,810Deductions total ₩546,190, 14.6% of gross pay.Worked out by this site's payroll engine, rules 2026.1. Monthly withholding is an estimate: the annual income tax is worked out first and divided by 12. Ask “what does the rulebook assume?” for the rest.",
+  "consentCard": "🔗 Contact Benefits Agent on your behalf?127.0.0.1:8081 · est. ~214 tokens (~$0.00 (mock))“Which benefits fit: age 26, single household, rent 600000 KRW a month, no home, income 48000000 and offer 55000000 KRW a year?”AllowAlways allowDecline",
+  "offerAnswer": "The offer is worth +₩439,823 a month after tax and insurance — more by ₩5,277,876 a year, 13.0% of today's take-home.Now (₩48,000,000): ₩3,395,560 a month.Offer (₩55,000,000): ₩3,835,383 a month.Gross pay rises by ₩583,333 a month; deductions rise by ₩143,510.Both salaries use the same meal allowance and dependents. Everything else is held equal.Rules 2026.1. The monthly withholding is the annual figure divided by twelve, so the year-end settlement can move it.What the Benefits Agent site answered — its network ran here, in your browser after your approval:Between ₩48,000,000 and ₩55,000,000 a year, one scheme moves for an age-26 household.· Youth savings account: likely (₩1,440,000) → likely (₩1,649,999)Rulebook 2026.1. This is a planning rulebook, not an award decision. Each scheme has more conditions in law, and the tax office or the bank decides. Check every scheme on its official page before relying on it.",
+  "routerLog": "compare.answer (intent: benefits)benefits.compare_answer (intent: benefits)benefits.check (intent: benefits) → website_check_eligibilitybenefits.compare (intent: benefits) → website_compare_benefits_at_salaries",
+  "pageAfterWrite": {
+    "salary": "38,000,000",
+    "dependents": "2",
+    "net": "₩2,778,127"
+  },
+  "declineAnswer": "I can't file or settle your taxes — this site only has its own payroll engine and no access to the tax office, a bank or your accounts.What it can do: work out take-home pay from a salary, compare two offers after tax, and read the rulebook it uses. For a tax filing, use 홈택스 (hometax.go.kr); the site's sources list is on the page.",
+  "badgeAfterTurns": "DETERMINISTIC ROUTER — no key, no cost",
+  "desktopOverflow": 0,
+  "mobileOverflow": 0,
+  "koreanQuery": "₩3,203,810 a month after tax and the four insurances, from ₩3,750,000 gross — ₩38,445,720 over twelve months.Each month:· Gross pay ₩3,750,000· National pension (4.75%) −₩168,620· Health insurance (3.595%) −₩127,620· Long-term care (13.14% of health) −₩16,760· Employment insurance (0.9%) −₩31,950· Income tax, estimated −₩182,950· Local income tax (10%) −₩18,290= Take-home ₩3,203,810Deductions total ₩546,190, 14.6% of gross pay.Worked out by this site's payroll engine, rules 2026.1. Monthly withholding is an estimate: the annual income tax is worked out first and divided by 12. Ask “what does the rulebook assume?” for the rest.",
+  "benefits": {
+    "summary": "2 of 5 schemes fit — about ₩2,520,000 a year in total, before the offices check the details.",
+    "firstScheme": "Monthly rent tax credit · 월세 세액공제likelyHead of a household with no home, gross pay 48,000,000 KRW, rent 600,000 KRW a month: the credit is 15% of up to 10,000,000 KRW of rent a year.About ₩1,080,000 a year (planning figure)Official page"
+  },
+  "benefitsAnswer": "2 of 5 schemes in this site's rulebook fit an age-26 household on ₩48,000,000 a year.· Monthly rent tax credit (월세 세액공제): fits — about ₩1,080,000 a year· Youth savings account (청년도약계좌): fits — about ₩1,440,000 a year· Earned income tax credit (근로장려금): no· Child tax credit (자녀장려금): no· SME youth income tax reduction (중소기업 취업자 소득세 감면): needs one more detail— Monthly rent tax credit: Head of a household with no home, gross pay 48,000,000 KRW, rent 600,000 KRW a month: the credit is 15% of up to 10,000,000 KRW of rent a year.— Youth savings account: You are 26 with income of 48,000,000 KRW, inside the age and income limits. The bank also checks household income against 250% of the median, which this site cannot see.— SME youth income tax reduction: Is the employer a small or medium-sized company (중소기업)? The reduction needs that.Rulebook 2026.1. This is a planning rulebook, not an award decision. Each scheme has more conditions in law, and the tax office or the bank decides. Check every scheme on its official page before relying on it.",
+  "specFiles": {
+    "benefitsManifestStatus": 200,
+    "benefitsNetworkStatus": 200,
+    "payslipNetworks": [
+      "payslip_agent"
+    ],
+    "payslipTools": [
+      "get_site_state",
+      "get_payroll_rules",
+      "calculate_net_pay",
+      "compare_offers",
+      "fill_calculator"
+    ]
+  },
+  "problems": []
+}

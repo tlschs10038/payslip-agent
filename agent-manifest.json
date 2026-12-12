@@ -1,0 +1,83 @@
+{
+  "brand": "Payslip Agent",
+  "networks": [
+    {
+      "name": "payslip_agent",
+      "front_man": "payslip_agent",
+      "hocon": "./payslip_agent.network.json",
+      "description": "Ask what a Korean salary pays after tax and the four insurances, compare two offers, and learn which benefits fit a household.",
+      "tags": [
+        "agentified-website",
+        "deterministic-tools",
+        "peer-linking"
+      ],
+      "sample_queries": [
+        "45 million a year — what's my monthly take-home?",
+        "I'm 26 and rent 600,000. On 48 million with an offer of 55 million — what changes each month, and do I gain or lose any benefits?",
+        "What does the rulebook assume about tax and the four insurances?",
+        "Show a 38,000,000 salary on the page with two dependents.",
+        "Can you file my year-end tax settlement for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.payslip-agent.local/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://raw.githack.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Benefits Agent site in allowed_peers after the visitor agrees, plus this page's own actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "payslip_agent",
+    "front_man": "payslip_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c54"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "payslip_agent",
+        "front_man": "payslip_agent",
+        "aliases": [
+          "payslip_agent"
+        ],
+        "url": "payslip_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "get_payroll_rules",
+      "calculate_net_pay",
+      "compare_offers",
+      "fill_calculator"
+    ]
+  }
+}

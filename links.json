@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "payslip_agent": {
+      "benefits_agent": "https://raw.githack.com/tlschs10038/payslip-agent/main/benefits/benefits_agent"
+    }
+  }
+}

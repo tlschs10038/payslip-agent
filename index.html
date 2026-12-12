@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payslip Agent — ask what your salary really pays</title>
+<meta name="description" content="An open agentic website for Korean pay: an agent that answers take-home pay and job-offer questions by calling a deterministic payroll engine. No API key needed.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-name">Payslip Agent</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#assistant">Ask</a>
+      <a href="#how">How it works</a>
+      <a href="#spec">Spec</a>
+    </nav>
+    <span class="stamp">Open Agentic Web · MVP Profile 0.3</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Korean payroll, answered by an agent that cannot guess</p>
+    <h1>Your salary question,<br>answered with a number you can check.</h1>
+    <p class="lede">
+      Ask in plain language — “45 million a year, what lands in my account?” — and the agent on this
+      page calls the same payroll engine the calculator uses. The model picks the tool; the tool does
+      the arithmetic. Every figure in the answer is a receipt you can trace.
+    </p>
+    <ul class="chips" aria-label="What makes this site different">
+      <li>No API key, no account</li>
+      <li>Numbers from a deterministic engine</li>
+      <li>Another agent site called live</li>
+    </ul>
+  </section>
+
+  <section id="calculator" class="wrap calc" aria-labelledby="calc-heading">
+    <div class="calc-form card">
+      <h2 id="calc-heading">Take-home pay</h2>
+      <form id="pay-form" novalidate>
+        <div class="field">
+          <label for="annualSalary">Annual salary</label>
+          <div class="input-row">
+            <input id="annualSalary" name="annualSalary" type="text" inputmode="numeric" autocomplete="off"
+                   value="45,000,000" aria-describedby="salary-hint">
+            <span class="unit">KRW / year</span>
+          </div>
+          <p class="hint" id="salary-hint">Before tax, including the meal allowance.</p>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="monthlyNonTaxable">Non-taxable meal allowance</label>
+            <div class="input-row">
+              <input id="monthlyNonTaxable" name="monthlyNonTaxable" type="text" inputmode="numeric" autocomplete="off" value="200,000">
+              <span class="unit">KRW / month</span>
+            </div>
+            <p class="hint">Tax-free up to 200,000.</p>
+          </div>
+          <div class="field">
+            <label for="dependents">Dependents</label>
+            <div class="input-row">
+              <input id="dependents" name="dependents" type="number" min="0" max="10" step="1" value="0">
+              <span class="unit">besides you</span>
+            </div>
+            <p class="hint">Spouse, children, parents you support.</p>
+          </div>
+        </div>
+        <details class="offer-box">
+          <summary>Compare with a job offer</summary>
+          <div class="field">
+            <label for="offerSalary">Offered annual salary</label>
+            <div class="input-row">
+              <input id="offerSalary" name="offerSalary" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 55,000,000">
+              <span class="unit">KRW / year</span>
+            </div>
+            <p class="hint">Leave empty for a single salary. The same allowance and dependents apply.</p>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="submit" class="primary" id="calc-submit">Calculate</button>
+          <button type="button" class="ghost" id="calc-reset">Reset</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <div class="calc-out card" id="result-card" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="result-label">Monthly take-home</p>
+          <p class="result-value" id="net-monthly">—</p>
+          <p class="result-sub" id="net-annual">—</p>
+        </div>
+        <div class="result-rate">
+          <span id="effective-rate">—</span>
+          <small>of gross pay goes to tax and insurance</small>
+        </div>
+      </div>
+      <table class="breakdown" id="breakdown">
+        <caption class="sr-only">Monthly deductions</caption>
+        <tbody></tbody>
+      </table>
+      <p class="result-note" id="result-note"></p>
+      <div id="offer-result" class="offer-result" hidden></div>
+    </div>
+  </section>
+
+  <!-- The assistant mount from the Open Agentic Web runtime. Keep these ids: site.js and
+       the runtime use #assistant-status and #agent-app. -->
+  <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+    <div class="assistant-intro">
+      <h2 id="assistant-heading">Ask the Payslip Agent</h2>
+      <p>
+        Type a salary question in English or Korean. The agent reads this page, calls the payroll engine,
+        and — when a question needs it — asks a second website’s published agent network, live, in your browser.
+      </p>
+      <p class="assistant-note">
+        This site ships a deterministic router, so the chat answers with no key and no cost:
+        the router decides which tool to call and then writes the answer from the tool’s receipt.
+        If you add your own model key in ⚙ AI model settings, the same network runs on that model instead.
+        Your messages and the page data they read go to the model provider you choose, and to no one else.
+      </p>
+      <p id="assistant-status" role="status">Loading the agent runtime… If this line stays, the assistant could not start; the calculator above still works.</p>
+      <ul class="sample-queries" id="sample-queries" aria-label="Sample questions">
+        <li><button type="button" data-q="45 million a year — what's my monthly take-home?">45M a year — monthly take-home?</button></li>
+        <li><button type="button" data-q="I'm 26 and rent 600,000. On 48 million with an offer of 55 million — what changes each month, and do I gain or lose any benefits?">Offer 55M vs 48M: pay and benefits</button></li>
+        <li><button type="button" data-q="Why is the national pension 4.75%, and what does the rulebook assume?">What does the rulebook assume?</button></li>
+        <li><button type="button" data-q="Can you file my year-end tax settlement for me?">Something the site cannot do</button></li>
+      </ul>
+    </div>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <div class="router-panel" id="router-panel" hidden>
+      <h3>How the last answer was produced</h3>
+      <ol id="router-log"></ol>
+      <p class="router-panel-note">Produced by the site’s deterministic router and the tools it called. No language model is involved in this mode.</p>
+    </div>
+  </section>
+
+  <section id="how" class="wrap how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <div class="how-grid">
+      <article class="card step">
+        <p class="step-n">1</p>
+        <h3>The network is a file</h3>
+        <p>
+          This site publishes its agent network as resolved JSON and a manifest, at
+          <a href="./agent-manifest.json">agent-manifest.json</a> and
+          <a href="./payslip_agent.network.json">payslip_agent.network.json</a>. The graph, the instructions and the
+          tool schemas are public, so you can read exactly what the agent is told.
+        </p>
+      </article>
+      <article class="card step">
+        <p class="step-n">2</p>
+        <h3>The tools are the engine</h3>
+        <p>
+          Each calculation is a registered site action — <code>calculate_net_pay</code>,
+          <code>compare_offers</code> — that runs this page’s own payroll code. The agent can choose which one to call;
+          it cannot change a rate, a bracket or a result. The rulebook itself is a tool result.
+        </p>
+      </article>
+      <article class="card step">
+        <p class="step-n">3</p>
+        <h3>Another agent site joins in</h3>
+        <p>
+          Benefits live on a second agent site, <a href="./benefits/">the Benefits Agent</a>, with its own manifest and
+          network. Ask about a job offer and this page loads that network into your browser, after you approve the
+          contact, and combines the two receipts into one answer.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="spec" class="wrap spec" aria-labelledby="spec-heading">
+    <h2 id="spec-heading">What the spec asks for, and where it is here</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr><th scope="col">MVP Profile 0.3 requirement</th><th scope="col">On this site</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Public manifest and a resolved, data-only network definition</td>
+            <td><a href="./agent-manifest.json">agent-manifest.json</a>, <a href="./payslip_agent.network.json">payslip_agent.network.json</a> (HOCON source: <a href="./payslip_agent.hocon">payslip_agent.hocon</a>)</td>
+          </tr>
+          <tr>
+            <td>A runtime that runs the network in the browser</td>
+            <td><a href="./runtime/index.js">runtime/</a> — the page boots it with <a href="./site.js">site.js</a>; no agent server exists</td>
+          </tr>
+          <tr>
+            <td>An interface for people and agents</td>
+            <td>The chat below, plus the calculator that calls the same actions</td>
+          </tr>
+          <tr>
+            <td>Optional interface to configure LLMs and keys</td>
+            <td>⚙ AI model settings — the deterministic router by default, any OpenAI-compatible router with your own key</td>
+          </tr>
+          <tr>
+            <td>Site actions and peer calls with consent</td>
+            <td>Five site actions registered from <a href="./site-actions.js">site-actions.js</a>; the peer call shows a consent card naming the origin and the request</td>
+          </tr>
+          <tr>
+            <td>Interoperability: another site may run this network</td>
+            <td>Discoverable at <code>/payslip_agent</code>; the bridge shares the two read actions with calling sites</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="assumptions" class="wrap assumptions" aria-labelledby="assumptions-heading">
+    <h2 id="assumptions-heading">Rules, assumptions and sources</h2>
+    <div class="two-col">
+      <div>
+        <h3>2026 employee rates this site applies</h3>
+        <table class="rates" id="rates-table">
+          <tbody></tbody>
+        </table>
+        <p class="fine">Pension base 410,000–6,590,000 KRW a month (2026-07-01 to 2027-06-30). Every deduction is floored to 10 KRW.</p>
+      </div>
+      <div>
+        <h3>What it does not model</h3>
+        <ul class="limits" id="limits-list"></ul>
+        <h3>Sources</h3>
+        <ul class="sources" id="sources-list"></ul>
+      </div>
+    </div>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Payslip Agent — a prototype for the Open Agentic Web Challenge. Not affiliated with any government body or insurer.</p>
+  <p>Rules <span id="rules-version">2026.1</span> · <a href="./README.md">README</a> · <a href="./benefits/">Benefits Agent</a></p>
+</footer>
+</body>
+</html>

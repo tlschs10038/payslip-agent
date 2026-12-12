@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits Agent — which Korean benefits fit your household</title>
+<meta name="description" content="A second agent site: checks Korean benefit schemes against a household's age, income, rent and children, from a published rulebook, and can be called by another agent site.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/benefits-page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <span class="brand-name">Benefits Agent</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#checker">Checker</a>
+      <a href="#assistant">Ask</a>
+      <a href="#rulebook">Rulebook</a>
+      <a href="../">Payslip Agent</a>
+    </nav>
+    <span class="stamp">Second agent site · nsdeploy network</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">A published rulebook, checked by an agent you can audit</p>
+    <h1>Which benefits actually fit your household?</h1>
+    <p class="lede">
+      Five Korean schemes, their limits in one file, and an agent that runs the rules instead of guessing.
+      This site is also the partner the Payslip Agent calls: when you ask about a job offer there, this
+      network runs in your browser and answers with its own receipts.
+    </p>
+  </section>
+
+  <section id="checker" class="wrap calc" aria-labelledby="checker-heading">
+    <div class="calc-form card">
+      <h2 id="checker-heading">Check a household</h2>
+      <form id="benefit-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input-row"><input id="age" name="age" type="number" min="14" max="100" step="1" value="26"><span class="unit">years</span></div>
+          </div>
+          <div class="field">
+            <label for="grossAnnual">Yearly income</label>
+            <div class="input-row"><input id="grossAnnual" name="grossAnnual" type="text" inputmode="numeric" value="48,000,000"><span class="unit">KRW / year</span></div>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="householdType">Household</label>
+            <select id="householdType" name="householdType">
+              <option value="single" selected>Single household</option>
+              <option value="one_earner_couple">Couple, one earner</option>
+              <option value="dual_income">Couple, two earners</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="children">Children under 18</label>
+            <div class="input-row"><input id="children" name="children" type="number" min="0" max="10" step="1" value="0"><span class="unit">children</span></div>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="monthlyRent">Monthly rent</label>
+            <div class="input-row"><input id="monthlyRent" name="monthlyRent" type="text" inputmode="numeric" value="600,000"><span class="unit">KRW / month</span></div>
+          </div>
+          <div class="field">
+            <label for="employerSize">Employer</label>
+            <select id="employerSize" name="employerSize">
+              <option value="unknown" selected>Not sure</option>
+              <option value="sme">Small or medium company</option>
+              <option value="not_sme">Large company</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="ownsHome" name="ownsHome"> I own the home I live in</label>
+        <div class="actions">
+          <button type="submit" class="primary" id="check-submit">Check eligibility</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </div>
+
+    <div class="calc-out card" aria-live="polite">
+      <p class="result-label">Result</p>
+      <p class="result-sub" id="results-summary">Press “Check eligibility”, or ask the agent below.</p>
+      <ul class="scheme-list" id="results-list"></ul>
+    </div>
+  </section>
+
+  <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+    <div class="assistant-intro">
+      <h2 id="assistant-heading">Ask the Benefits Agent</h2>
+      <p>
+        The same deterministic router runs here: it calls <code>check_eligibility</code> and writes the answer
+        from the rulebook’s result. No key, no cost.
+      </p>
+      <p class="assistant-note">
+        If you add a model key in ⚙ AI model settings, the same network runs on that model. Your messages go to the
+        provider you choose and to no one else.
+      </p>
+      <p id="assistant-status" role="status">Loading the agent runtime… If this line stays, the checker above still works.</p>
+      <ul class="sample-queries" id="sample-queries" aria-label="Sample questions">
+        <li><button type="button" data-q="I'm 26, single household, 48 million a year, rent 600,000 a month. Which benefits fit?">26, single, 48M, rent 600k</button></li>
+        <li><button type="button" data-q="What does the rulebook say, and where do I check each scheme?">What does the rulebook say?</button></li>
+      </ul>
+    </div>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <div class="router-panel" id="router-panel" hidden>
+      <h3>How the last answer was produced</h3>
+      <ol id="router-log"></ol>
+      <p class="router-panel-note">Produced by the site’s deterministic router and the tools it called.</p>
+    </div>
+  </section>
+
+  <section id="rulebook" class="wrap assumptions" aria-labelledby="rulebook-heading">
+    <h2 id="rulebook-heading">The rulebook, as published</h2>
+    <p class="lede">These are the schemes this site carries, with the limits the engine applies. The same list is a tool result, so an agent can only quote what is here.</p>
+    <ul class="rulebook-list" id="rulebook-list"></ul>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Benefits Agent — a prototype for the Open Agentic Web Challenge. Not affiliated with any government body.</p>
+  <p><a href="../">Payslip Agent</a> · <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./benefits_agent.network.json">benefits_agent.network.json</a></p>
+</footer>
+</body>
+</html>

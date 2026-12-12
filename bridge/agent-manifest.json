@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "payslip_agent"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

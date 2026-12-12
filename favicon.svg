@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Payslip Agent">
+  <rect width="64" height="64" rx="14" fill="#0d5c54"/>
+  <path d="M22 16v32M32 16v32M20 26h16M20 38h16" stroke="#fbfaf7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 22h6M40 32h8M40 42h5" stroke="#fbfaf7" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+</svg>
