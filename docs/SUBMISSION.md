@@ -1,7 +1,7 @@
 # Submission pack — Open Agentic Web Challenge
 
-Everything here is a draft for the Devpost form. Nothing is submitted: the entrant reviews, records the
-video in their own voice, and publishes the site first.
+The site is published (see §3). Everything here is a draft for the Devpost form: the entrant reviews
+it, records the video in their own voice, and submits.
 
 Deadline: **2027-01-12 01:00 KST** (2027-01-11 16:00 UTC). Registration is done (participant
 `tlschs10038`, hackathon 32026).
@@ -20,10 +20,14 @@ Deadline: **2027-01-12 01:00 KST** (2027-01-11 16:00 UTC). Registration is done 
 
 ## 3. Project URL
 
-`https://<host>/` — the Payslip Agent (network URL: `https://<host>/payslip_agent`).
-Second agent site: `https://<host>/benefits/` (network URL: `https://<host>/benefits/benefits_agent`).
-
-Fill this in after deploying. See "Host checklist" below.
+- **Payslip Agent** — <https://tlschs10038.github.io/payslip-agent/> · network URL
+  `https://tlschs10038.github.io/payslip-agent/payslip_agent`
+- **Repository** — <https://github.com/tlschs10038/payslip-agent> (public, MIT-style docs, GitHub Pages
+  from `main` at the repository root)
+- **Second agent site, Benefits Agent** — <https://tlschs10038.github.io/payslip-agent/benefits/> ·
+  network URL `https://tlschs10038.github.io/payslip-agent/benefits/benefits_agent`
+- **The peer the Payslip Agent calls** (same files, second origin, so the consent card runs on the live
+  site) — `https://raw.githack.com/tlschs10038/payslip-agent/main/benefits/benefits_agent`
 
 ## 4. Description (paste into the "About" field)
 
@@ -147,14 +151,33 @@ seconds:
 
 ## 12. Host checklist before submitting
 
-1. Deploy the folder to a static host (GitHub Pages, Cloudflare Pages, Netlify). Keep `.skill/` out.
-2. Send the CORS and CSP headers for the public files and the sandbox worker (README → "Deploying").
-3. Deploy the Benefits Agent on its own host or subdomain, replace the peer URL in
-   `payslip_agent.hocon`, `agent-manifest.json` and `links.json`, rebuild, and re-run
-   `check_partner.mjs` on the hosted URL.
-4. Open the hosted site on a phone and on a desktop, run each sample question, and confirm the consent
-   card appears before the partner is contacted.
-5. Fill in the project URL above, upload the screenshots, and paste the description.
+Done on 2026-12-12:
+
+1. ~~Deploy the folder to a static host.~~ **GitHub Pages**, `main` → root, at `/payslip-agent/`.
+   `.skill/` (the build toolchain) is not in the repository; `.nojekyll` is, so `.well-known/` is
+   published.
+2. ~~Send the CORS and CSP headers.~~ Pages sends `Access-Control-Allow-Origin: *` on every file
+   (checked with `curl` on the live URLs), so any agent site can read the public files, and it sends
+   no `X-Frame-Options`, so a caller can frame `bridge/`. Pages cannot set custom headers, so the
+   sandbox worker's CSP is not sent; this site has no coded tools and never starts that worker.
+   A host that can set headers should add it (README → "How this is deployed").
+3. ~~Deploy the Benefits Agent on its own host or subdomain, replace the peer URL, rebuild, re-run
+   `check_partner.mjs`.~~ The Benefits Agent is published twice from the same repository: at
+   `/benefits/` on the Pages host, and on a second origin (raw.githack over the same public
+   repository), which is what `payslip_agent.hocon`, `links.json` and `allowed_peers` name. That is
+   what makes the consent card appear on the live site. `check_partner.mjs` on the hosted network URL
+   reports `OK: … can be called from https://tlschs10038.github.io` and lists the four reads the
+   bridge shares.
+4. ~~Open the hosted site on a phone and on a desktop, run each sample question, and confirm the
+   consent card appears before the partner is contacted.~~ Done in Chromium against the live URLs on
+   2026-12-12: every sample question, the card naming `raw.githack.com` before any contact, the peer
+   answer from the second origin, a write to the page, a refusal, a Korean question at 390×844, no
+   console error, no failed request, no horizontal overflow. Screenshots and
+   `screenshots/e2e-report.json` are from that run.
+
+Left for the entrant:
+
+5. Fill in the Devpost form with the URLs above, upload the screenshots, and paste the description.
 6. Record the video in the entrant's own voice (no AI voice), under two minutes, and upload it to
    YouTube as public.
 7. Mozilla Otari is not used — the site has no default paid router — so the Otari account question does

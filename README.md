@@ -155,7 +155,12 @@ node .skill/agentify-website/scripts/serve_site.mjs benefits --port 8081 --open-
 node tests/e2e.cjs
 ```
 
-Results on 2026-12-12:
+Results on 2026-12-12 (live deployment):
+
+- **Headers.** Pages sends `Access-Control-Allow-Origin: *` and no `X-Frame-Options` on
+  `agent-manifest.json`, `payslip_agent.network.json`, `links.json`, `agent-mcp.json`,
+  `.well-known/nsdeploy.json` and `bridge/action-bridge.html`, all 200 — checked with `curl` on the
+  live URLs.
 
 - `node --test` — **26 passed, 0 failed** (payroll arithmetic against hand-worked figures, the pension
   clamps, the meal-allowance ceiling, the benefit thresholds, English/Korean parsing, and the router's
@@ -164,12 +169,15 @@ Results on 2026-12-12:
   deterministic router writes plain text, so the CRUSE tool would only add schema tokens), and
   `partner_rules` differs from the template because the partner's link is its page (`/benefits/`),
   not one of this site's read actions.
-- `check_partner.mjs` — the Benefits Agent network is callable from `http://127.0.0.1:8080`, and this
-  site's own network is callable by other sites (its bridge shares the rulebook and both calculations).
-- `tests/e2e.cjs` — calculator, chat, consent card, peer answer, a write to the page, an honest
-  refusal, a Korean question on a phone viewport, and the Benefits Agent page, with **no console error
-  and no uncaught page error**; `desktopOverflow` and `mobileOverflow` are both 0. Screenshots in
-  `screenshots/`.
+- `check_partner.mjs` — the Benefits Agent network is callable from `https://tlschs10038.github.io`
+  (the live link), and this site's own network is callable by other sites (its bridge shares the
+  rulebook and both calculations).
+- `tests/e2e.cjs` — run against the live URLs, with `SITE_A` and `SITE_B` set to the two Pages
+  addresses: calculator, chat, the consent card naming `raw.githack.com`, the peer answer from the
+  second origin, a write to the page, an honest refusal, a Korean question on a phone viewport, and
+  the Benefits Agent page, with **no console error, no uncaught page error and no failed request**;
+  `desktopOverflow` and `mobileOverflow` are both 0. `screenshots/` and `screenshots/e2e-report.json`
+  hold that run.
 
 ## The rules
 
